@@ -1,8 +1,3 @@
-/* Ocean Stress Monitor — editorial marine-science dashboard theme.
-   Hero photograph: Shaah Shahidh, Unsplash (Unsplash License)
-   https://unsplash.com/photos/aerial-view-of-ocean-waves-cFRA3_hpkkY
-*/
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -35,7 +30,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Photo-led masthead: ocean texture rather than a generic gradient banner. */
 .topbar {
   position: relative;
   isolation: isolate;
