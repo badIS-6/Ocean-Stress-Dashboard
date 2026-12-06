@@ -1,4 +1,3 @@
-/* Ocean Stress Monitor - small client-side dashboard */
 const WORLD_GEOJSON_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson";
 const TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
