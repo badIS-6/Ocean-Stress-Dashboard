@@ -1,0 +1,272 @@
+/* Ocean Stress Monitor — editorial marine-science dashboard theme.
+   Hero photograph: Shaah Shahidh, Unsplash (Unsplash License)
+   https://unsplash.com/photos/aerial-view-of-ocean-waves-cFRA3_hpkkY
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  --ink: #172b3b;
+  --ink-soft: #334b5a;
+  --muted: #6d7e88;
+  --line: #e1e7e9;
+  --paper: #f4f6f7;
+  --panel: #ffffff;
+  --ocean: #123d52;
+  --ocean-deep: #0b263b;
+  --sea: #168b91;
+  --sea-light: #dff1ef;
+  --violet: #7450a5;
+  --violet-light: #eee8f5;
+  --sun: #e6b847;
+  --coral: #d77c65;
+  --shadow: 0 12px 34px rgba(21, 44, 60, .07);
+  --radius: 17px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.6 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Photo-led masthead: ocean texture rather than a generic gradient banner. */
+.topbar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 285px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 58px max(24px, calc((100vw - 1320px) / 2));
+  color: #fff;
+  background-color: var(--ocean-deep);
+  background-image:
+    linear-gradient(90deg, rgba(8, 29, 47, .94) 0%, rgba(12, 43, 62, .82) 46%, rgba(31, 35, 68, .48) 100%),
+    url('https://images.unsplash.com/photo-1596618986211-c52f015773ae?auto=format&fit=crop&w=2400&q=85');
+  background-position: center, center 47%;
+  background-size: cover;
+}
+.topbar::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--sea), #61b9b2 42%, var(--violet) 78%, var(--sun));
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+  color: #b9e6df;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: '';
+  width: 25px;
+  height: 2px;
+  background: var(--sun);
+}
+h1, h2, .kpi-value { font-family: 'Manrope', 'DM Sans', sans-serif; }
+h1 {
+  max-width: 850px;
+  margin: 0 0 11px;
+  font-size: clamp(34px, 5.2vw, 58px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.subtitle {
+  max-width: 690px;
+  margin: 0;
+  color: rgba(244, 250, 251, .86);
+  font-size: clamp(14px, 1.5vw, 16px);
+  line-height: 1.7;
+}
+
+.wrap { width: min(1320px, calc(100% - 40px)); margin: 27px auto 56px; }
+.statusline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 17px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #d8cce8;
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: var(--violet-light);
+  color: #68488f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-bottom: 17px; }
+.panel, .kpi {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+.kpi {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 22px 18px;
+}
+.kpi::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--sea), var(--violet));
+}
+.kpi-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+.kpi-value {
+  margin-top: 7px;
+  color: var(--ocean-deep);
+  font-size: clamp(27px, 3vw, 35px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.055em;
+}
+.kpi-foot { margin-top: 5px; color: var(--muted); font-size: 11px; }
+
+.panel { padding: 21px; margin-bottom: 17px; }
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+h2 { margin: 0; color: var(--ink); font-size: 17px; font-weight: 800; letter-spacing: -.035em; }
+.panel-sub { margin-top: 4px; color: var(--muted); font-size: 12px; }
+label { display: flex; align-items: center; gap: 9px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+select {
+  min-width: 215px;
+  appearance: none;
+  border: 1px solid #d6dfe2;
+  border-radius: 10px;
+  padding: 10px 37px 10px 12px;
+  background-color: #fbfcfc;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+select:hover { border-color: #9bb8bd; }
+select:focus-visible { outline: 3px solid rgba(22, 139, 145, .2); border-color: var(--sea); }
+
+#map {
+  width: 100%;
+  height: 455px;
+  overflow: hidden;
+  border: 1px solid #dce5e7;
+  border-radius: 13px;
+  background: #e6eff0;
+}
+.map-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.legend { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.swatch { display: inline-block; width: 16px; height: 9px; border-radius: 3px; }
+.leaflet-container { font: 12px 'DM Sans', sans-serif; }
+.leaflet-control-zoom a { color: var(--ocean) !important; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { box-shadow: 0 8px 25px rgba(15, 43, 57, .15); }
+.leaflet-popup-content { min-width: 185px; margin: 13px 15px; }
+.popup-title { margin-bottom: 5px; color: var(--ocean-deep); font-size: 13px; font-weight: 800; }
+.popup-row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-top: 1px solid #edf1f1; font-size: 11px; }
+
+.charts { display: grid; grid-template-columns: 1.2fr 1fr; gap: 17px; }
+.chartbox { position: relative; height: 300px; }
+.note {
+  border: 1px solid #eadfca;
+  border-left: 4px solid var(--sun);
+  border-radius: 11px;
+  padding: 14px 16px;
+  background: #fffbf2;
+  color: #68563a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.note strong { color: #433824; }
+.source-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.source {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+  background: linear-gradient(145deg, #fff, #f8fbfb);
+}
+.source strong { display: block; margin-bottom: 6px; color: var(--ocean); font-size: 12px; }
+.source p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.error {
+  display: none;
+  margin-bottom: 14px;
+  border: 1px solid #efc7c0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: #fff2ef;
+  color: #873a31;
+}
+.footer { padding: 13px 0 0; color: #829099; font-size: 11px; text-align: center; }
+
+@media (max-width: 850px) {
+  .topbar { min-height: 255px; padding-top: 48px; padding-bottom: 48px; }
+  .charts { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: 1fr; }
+  .source-grid { grid-template-columns: 1fr; }
+  #map { height: 390px; }
+}
+@media (max-width: 560px) {
+  .topbar { min-height: 235px; padding: 38px 20px 42px; background-position: center, 58% center; }
+  .wrap { width: calc(100% - 24px); margin-top: 17px; }
+  .panel { padding: 15px; border-radius: 14px; }
+  .kpi { padding: 16px 18px; }
+  .chartbox { height: 255px; }
+  #map { height: 350px; }
+  label { width: 100%; align-items: flex-start; flex-direction: column; }
+  select { width: 100%; min-width: 0; }
+  .panel-head { gap: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
