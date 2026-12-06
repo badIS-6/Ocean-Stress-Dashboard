@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -25,14 +26,30 @@
     <div id="errorBox" class="error"></div>
 
     <section class="kpis" aria-label="Key indicators">
-      <article class="kpi"><div class="kpi-label">World-ocean heat gain</div><div class="kpi-value" id="kpiHeat">—</div></article>
-      <article class="kpi"><div class="kpi-label">Fishing countries in input</div><div class="kpi-value" id="kpiFishing">—</div></article>
-      <article class="kpi"><div class="kpi-label">Marine / coastal WDPA records</div><div class="kpi-value" id="kpiWdpa">—</div></article>
+      <article class="kpi">
+        <div class="kpi-label">World-ocean heat gain</div>
+        <div class="kpi-value" id="kpiHeat">—</div>
+        <div class="kpi-foot" id="kpiHeatFoot"></div>
+      </article>
+
+      <article class="kpi">
+        <div class="kpi-label">Fishing countries in input</div>
+        <div class="kpi-value" id="kpiFishing">—</div>
+      </article>
+
+      <article class="kpi">
+        <div class="kpi-label">Marine / coastal WDPA records</div>
+        <div class="kpi-value" id="kpiWdpa">—</div>
+        <div class="kpi-foot" id="kpiWdpaFoot"></div>
+      </article>
     </section>
 
     <section class="panel">
       <div class="panel-head">
-        <div><h2>Country-level human pressure & conservation map</h2><div class="panel-sub">Select a country to inspect fishing and protected-area indicators</div></div>
+        <div>
+          <h2>Country-level human pressure & conservation map</h2>
+          <div class="panel-sub">Select a country to inspect fishing and protected-area indicators</div>
+        </div>
         <label for="mapMetric">Map indicator
           <select id="mapMetric">
             <option value="fishing_hours_2016">Fishing hours (2016)</option>
@@ -44,27 +61,46 @@
         </label>
       </div>
       <div id="map"></div>
-      <div class="map-foot"><span id="mapMetricNote">Country shading represents fishing hours reported for 2016, not vessel locations.</span><span class="legend" id="mapLegend"></span></div>
+      <div class="map-foot">
+        <span id="mapMetricNote">Country shading represents fishing hours reported for 2016, not vessel locations.</span>
+        <span class="legend" id="mapLegend"></span>
+      </div>
     </section>
 
     <section class="charts">
       <article class="panel">
-        <div class="panel-head"><div><h2>Ocean heat gain over time</h2></div></div>
-        <div class="chartbox"><canvas id="warmingChart" aria-label="Ocean heat gain line chart"></canvas></div>
+        <div class="panel-head">
+          <div><h2>Ocean heat gain over time</h2></div>
+        </div>
+        <div class="chartbox">
+          <canvas id="warmingChart" aria-label="Ocean heat gain line chart"></canvas>
+        </div>
         <div class="panel-sub">WO, NH and SH are the source workbook's series labels. Tooltips include the supplied standard errors.</div>
       </article>
+
       <article class="panel">
-        <div class="panel-head"><div><h2>Fishing hours by country</h2><div class="panel-sub">Top 10 countries by reported 2016 fishing hours</div></div></div>
-        <div class="chartbox"><canvas id="fishingChart" aria-label="Fishing hours by country bar chart"></canvas></div>
+        <div class="panel-head">
+          <div>
+            <h2>Fishing hours by country</h2>
+            <div class="panel-sub">Top 10 countries by reported 2016 fishing hours</div>
+          </div>
+        </div>
+        <div class="chartbox">
+          <canvas id="fishingChart" aria-label="Fishing hours by country bar chart"></canvas>
+        </div>
         <div class="panel-sub">Compares the input's 2012 and 2016 country-level values.</div>
       </article>
     </section>
 
-    <section class="panel">
-    </section>
+    <section class="panel"></section>
 
     <section class="panel">
-      <div class="panel-head"><div><h2>Data sources loaded</h2><div class="panel-sub">Prepared from the three local files in the data/ folder</div></div></div>
+      <div class="panel-head">
+        <div>
+          <h2>Data sources loaded</h2>
+          <div class="panel-sub">Prepared from the three local files in the data/ folder</div>
+        </div>
+      </div>
       <div class="source-grid">
         <div class="source"><strong>Ocean heat workbook</strong></div>
         <div class="source"><strong>Fishing countries CSV</strong></div>
