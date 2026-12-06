@@ -53,8 +53,15 @@ An interactive web dashboard providing:
 - Marine area in WDPA (km²):
 <img width="1436" height="552" alt="image" src="https://github.com/user-attachments/assets/1cb76097-1880-4b55-86ae-72c3eeba7d1d" />
 
+- Ocean heat gain over time:
+<img width="771" height="465" alt="image" src="https://github.com/user-attachments/assets/e3753083-1fcf-48c3-8fdf-96ccd91b53b9" />
+
+- Fishing hours by country 2012-2016:
+<img width="631" height="456" alt="image" src="https://github.com/user-attachments/assets/0a121e53-38b8-4716-8c33-26795a9d7f15" />
+
 
 The dashboard provides a starting point for exploring the combined effects of ocean warming and anthropogenic pressures on marine environments.
+
 Link: https://badis-6.github.io/Ocean-Stress-Dashboard/
 
 ## Conclusion
