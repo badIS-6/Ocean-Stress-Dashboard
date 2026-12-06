@@ -12,6 +12,9 @@
 <body>
   <header class="topbar">
     <h1>Ocean Stress Monitor</h1>
+    <nav>
+      <a href="about.html" class="about-link">About the project ↗</a>
+    </nav>
   </header>
 
   <main class="wrap">
@@ -22,9 +25,9 @@
     <div id="errorBox" class="error"></div>
 
     <section class="kpis" aria-label="Key indicators">
-      <article class="kpi"><div class="kpi-label">World-ocean heat gain</div><div class="kpi-value" id="kpiHeat">—</div><div class="kpi-foot" id="kpiHeatFoot">Latest year in workbook</div></article>
-      <article class="kpi"><div class="kpi-label">Fishing countries in input</div><div class="kpi-value" id="kpiFishing">—</div><div class="kpi-foot">Country-level summary records</div></article>
-      <article class="kpi"><div class="kpi-label">Marine / coastal WDPA records</div><div class="kpi-value" id="kpiWdpa">—</div><div class="kpi-foot" id="kpiWdpaFoot">From the WDPA CSV archive</div></article>
+      <article class="kpi"><div class="kpi-label">World-ocean heat gain</div><div class="kpi-value" id="kpiHeat">—</div></article>
+      <article class="kpi"><div class="kpi-label">Fishing countries in input</div><div class="kpi-value" id="kpiFishing">—</div></article>
+      <article class="kpi"><div class="kpi-label">Marine / coastal WDPA records</div><div class="kpi-value" id="kpiWdpa">—</div></article>
     </section>
 
     <section class="panel">
@@ -46,7 +49,7 @@
 
     <section class="charts">
       <article class="panel">
-        <div class="panel-head"><div><h2>Ocean heat gain over time</h2><div class="panel-sub">Annual derived series, 1957–2020 • ZJ above the 1957 baseline</div></div></div>
+        <div class="panel-head"><div><h2>Ocean heat gain over time</h2></div></div>
         <div class="chartbox"><canvas id="warmingChart" aria-label="Ocean heat gain line chart"></canvas></div>
         <div class="panel-sub">WO, NH and SH are the source workbook's series labels. Tooltips include the supplied standard errors.</div>
       </article>
@@ -63,9 +66,9 @@
     <section class="panel">
       <div class="panel-head"><div><h2>Data sources loaded</h2><div class="panel-sub">Prepared from the three local files in the data/ folder</div></div></div>
       <div class="source-grid">
-        <div class="source"><strong>Ocean heat workbook</strong><p>Derived Dataset sheet: Year, WO, WOse, NH, NHse, SH and SHse. Values are used as supplied in ZJ.</p></div>
-        <div class="source"><strong>Fishing countries CSV</strong><p>Country code/name, 2012/2016 fishing hours and days, fished hours, tonnage and related attributes.</p></div>
-        <div class="source"><strong>WDPA / WDOECM CSV archive</strong><p>Uses fields such as SITE_ID, NAME_ENG, DESIG_ENG, REALM, GIS_M_AREA, REP_M_AREA, STATUS and STATUS_YR when available.</p></div>
+        <div class="source"><strong>Ocean heat workbook</strong></div>
+        <div class="source"><strong>Fishing countries CSV</strong></div>
+        <div class="source"><strong>WDPA / WDOECM CSV archive</strong></div>
       </div>
     </section>
   </main>
