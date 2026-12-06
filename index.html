@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ocean Stress Monitor</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root { --ink:#102b35; --muted:#607780; --line:#dce7e7; --paper:#f4f8f7; --panel:#fff; --teal:#167b78; --teal-dark:#0d555e; --orange:#dd8059; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .topbar { background:linear-gradient(115deg,#0d3542,#105c64 65%,#17847b); color:#fff; padding:28px max(22px, calc((100vw - 1320px)/2)); }
+    .eyebrow { letter-spacing:.15em; font-size:10px; font-weight:800; color:#b7e5dc; }
+    h1 { margin:5px 0 4px; font-size:clamp(25px,4vw,36px); line-height:1.12; letter-spacing:-.035em; }
+    .subtitle { color:#d8eeeb; max-width:850px; margin:0; }
+    .wrap { max-width:1320px; margin:22px auto 48px; padding:0 18px; }
+    .statusline { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; color:var(--muted); font-size:12px; }
+    .pill { border:1px solid #d2e4df; background:#eaf4f1; color:#21665f; padding:4px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+    .kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; margin-bottom:14px; }
+    .panel, .kpi { background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:0 5px 18px rgba(17,55,61,.045); }
+    .kpi { padding:16px 18px; }
+    .kpi-label { color:var(--muted); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+    .kpi-value { font-size:27px; letter-spacing:-.04em; font-weight:800; margin-top:3px; }
+    .kpi-foot { font-size:11px; color:var(--muted); }
+    .panel { padding:17px; margin-bottom:14px; }
+    .panel-head { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; margin-bottom:12px; }
+    h2 { font-size:16px; margin:0; letter-spacing:-.02em; }
+    .panel-sub { color:var(--muted); font-size:12px; margin-top:3px; }
+    label { color:#49636b; font-size:12px; font-weight:700; display:flex; align-items:center; gap:8px; }
+    select { appearance:auto; border:1px solid #cbdcdb; background:#fff; border-radius:8px; padding:8px 10px; color:var(--ink); font:inherit; min-width:215px; }
+    #map { height:440px; width:100%; border-radius:10px; background:#e8f0ee; border:1px solid var(--line); }
+    .map-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--muted); font-size:11px; margin-top:9px; flex-wrap:wrap; }
+    .legend { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+    .swatch { width:15px; height:9px; display:inline-block; border-radius:3px; }
+    .charts { display:grid; grid-template-columns:1.2fr 1fr; gap:14px; }
+    .chartbox { height:300px; position:relative; }
+    .note { border-left:3px solid #d88b64; background:#fff8f2; border-radius:8px; padding:12px 14px; color:#634b3c; font-size:12px; }
+    .note strong { color:#3d3028; }
+    .source-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .source { border:1px solid var(--line); border-radius:10px; padding:12px; background:#fbfdfc; }
+    .source strong { display:block; margin-bottom:4px; }
+    .source p { color:var(--muted); font-size:11px; margin:0; }
+    .error { background:#fff0ed; border:1px solid #f1c7bf; color:#8a3328; border-radius:9px; padding:10px 12px; margin-bottom:13px; display:none; }
+    .footer { text-align:center; color:#71868b; font-size:11px; padding:10px 0 0; }
+    .leaflet-popup-content { min-width:185px; }
+    .popup-title { font-weight:800; font-size:13px; margin-bottom:4px; }
+    .popup-row { display:flex; justify-content:space-between; gap:12px; padding:2px 0; border-top:1px solid #edf1f1; font-size:11px; }
+    @media (max-width:850px) { .charts { grid-template-columns:1fr; } .kpis { grid-template-columns:1fr; } .source-grid { grid-template-columns:1fr; } #map { height:380px; } }
+    @media (max-width:520px) { .topbar { padding:22px 18px; } .wrap { padding:0 12px; margin-top:13px; } .panel { padding:13px; } .chartbox { height:260px; } select { width:100%; } label { width:100%; align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="eyebrow">MARINE ENVIRONMENT • GLOBAL OVERVIEW</div>
+    <h1>Ocean Stress Monitor</h1>
+    <p class="subtitle">A simple dashboard connecting long-term ocean heat gain with country-level fishing activity and marine protected-area coverage.</p>
+  </header>
+
+  <main class="wrap">
+    <div class="statusline">
+      <span class="pill">Data-driven overview</span>
+      <span id="dataStatus">Loading prepared datasets…</span>
+    </div>
+    <div id="errorBox" class="error"></div>
+
+    <section class="kpis" aria-label="Key indicators">
+      <article class="kpi"><div class="kpi-label">World-ocean heat gain</div><div class="kpi-value" id="kpiHeat">—</div><div class="kpi-foot" id="kpiHeatFoot">Latest year in workbook</div></article>
+      <article class="kpi"><div class="kpi-label">Fishing countries in input</div><div class="kpi-value" id="kpiFishing">—</div><div class="kpi-foot">Country-level summary records</div></article>
+      <article class="kpi"><div class="kpi-label">Marine / coastal WDPA records</div><div class="kpi-value" id="kpiWdpa">—</div><div class="kpi-foot" id="kpiWdpaFoot">From the WDPA CSV archive</div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Country-level human pressure & conservation map</h2><div class="panel-sub">Select a country to inspect fishing and protected-area indicators</div></div>
+        <label for="mapMetric">Map indicator
+          <select id="mapMetric">
+            <option value="fishing_hours_2016">Fishing hours (2016)</option>
+            <option value="fished_hours_2016">Fished hours (2016)</option>
+            <option value="diff_12_16">Change in fishing hours (2012–2016)</option>
+            <option value="marine_sites">Marine / coastal protected-area records</option>
+            <option value="marine_area_km2">Marine area in WDPA (km²)</option>
+          </select>
+        </label>
+      </div>
+      <div id="map"></div>
+      <div class="map-foot"><span id="mapMetricNote">Country shading represents fishing hours reported for 2016, not vessel locations.</span><span class="legend" id="mapLegend"></span></div>
+    </section>
+
+    <section class="charts">
+      <article class="panel">
+        <div class="panel-head"><div><h2>Ocean heat gain over time</h2><div class="panel-sub">Annual derived series, 1957–2020 • ZJ above the 1957 baseline</div></div></div>
+        <div class="chartbox"><canvas id="warmingChart" aria-label="Ocean heat gain line chart"></canvas></div>
+        <div class="panel-sub">WO, NH and SH are the source workbook's series labels. Tooltips include the supplied standard errors.</div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h2>Fishing hours by country</h2><div class="panel-sub">Top 10 countries by reported 2016 fishing hours</div></div></div>
+        <div class="chartbox"><canvas id="fishingChart" aria-label="Fishing hours by country bar chart"></canvas></div>
+        <div class="panel-sub">Compares the input's 2012 and 2016 country-level values.</div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>How to interpret this dashboard</h2><div class="panel-sub">Important scope and data limitations</div></div></div>
+      <div class="note"><strong>Do not interpret this as a spatial ocean-hotspot map.</strong> The supplied workbook contains a global / hemispheric ocean heat-content time series, not gridded sea-surface temperatures. The fishing CSV is summarized by country, not by vessel track or fishing location. The WDPA CSV archive is processed as attribute records and aggregated by country; site boundaries are not drawn. The map therefore compares country-level indicators and does not identify precise locations where warming and fishing overlap.</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>Data sources loaded</h2><div class="panel-sub">Prepared from the three local files in the data/ folder</div></div></div>
+      <div class="source-grid">
+        <div class="source"><strong>Ocean heat workbook</strong><p>Derived Dataset sheet: Year, WO, WOse, NH, NHse, SH and SHse. Values are used as supplied in ZJ.</p></div>
+        <div class="source"><strong>Fishing countries CSV</strong><p>Country code/name, 2012/2016 fishing hours and days, fished hours, tonnage and related attributes.</p></div>
+        <div class="source"><strong>WDPA / WDOECM CSV archive</strong><p>Uses fields such as SITE_ID, NAME_ENG, DESIG_ENG, REALM, GIS_M_AREA, REP_M_AREA, STATUS and STATUS_YR when available.</p></div>
+      </div>
+    </section>
+    <div class="footer">Ocean Stress Monitor • Local prototype • Map basemap and country boundaries require an internet connection</div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
